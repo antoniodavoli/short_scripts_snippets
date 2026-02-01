@@ -1,0 +1,34 @@
+@echo off
+setlocal enabledelayedexpansion
+
+rem Parametri passati al batch
+set "folderPath=%~1"
+set "searchString=%~2"
+set "replaceString=%~3"
+set /a i=1
+
+rem Cambia directory alla cartella specificata
+cd /d "%folderPath%"
+
+rem Ciclo attraverso tutti i file nella cartella che contengono la stringa da cercare
+for %%f in (*%searchString%*) do (
+    rem echo File_originario: %%f
+    
+    set "fileName=%%~nf"
+    set "fileExt=%%~xf"
+    
+    set "newName=!fileName:%searchString%=%replaceString%!!fileExt!"
+    
+      
+    rem Verifica se il file esiste e rinominalo
+    if exist "%%f" (
+        rem echo Nome_File_Modificato:!newName!
+        ren "%%f" "!newName!"
+        set /a i+=1
+    ) else (
+        echo Errore: File non trovato.
+    )
+    echo.
+)
+
+endlocal
